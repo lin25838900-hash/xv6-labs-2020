@@ -126,7 +126,7 @@ found:
   memset(&p->context, 0, sizeof(p->context));
   p->context.ra = (uint64)forkret;
   p->context.sp = p->kstack + PGSIZE;
-
+  p->kama_syscall_mask = 0; //默认不跟踪任何系统调用
   return p;
 }
 
@@ -296,7 +296,7 @@ fork(void)
   np->state = RUNNABLE;
 
   release(&np->lock);
-
+  np->kama_syscall_mask = p->kama_syscall_mask; //继承父进程的系统调用跟踪掩码
   return pid;
 }
 
@@ -692,4 +692,24 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+
+uint64
+sys_trace(void) {
+  int mask;
+  struct proc *p = myproc();
+
+  if(argint(0, &mask) < 0)
+    return -1;
+  
+  p->kama_syscall_mask = mask;
+  return 0;
+}
+// A. 标准：返回 0
+uint64
+sys_prise(void)
+{
+  printf("🌟 Nice work! Keep going!\n");
+  return 0;
 }
