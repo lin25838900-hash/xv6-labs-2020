@@ -713,3 +713,13 @@ sys_prise(void)
   printf("🌟 Nice work! Keep going!\n");
   return 0;
 }
+
+void
+kama_procnum(uint64* dst){
+  *dst=0;
+  struct proc *p;
+  for(p = proc; p < &proc[NPROC]; p++){
+      if(p->state != UNUSED)
+        (*dst)++;
+  }
+}

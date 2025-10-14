@@ -95,3 +95,21 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+#include "sysinfo.h"
+uint64
+sys_sysinfo(void){
+  struct sysinfo info;
+  kama_freebytes(&info.freemem);
+  kama_procnum(&info.nproc);
+
+  uint64 dsaddr;
+  argaddr(0, &dsaddr);
+  //拷贝内核缓冲区的数据拷到用户的虚拟地址dsaddr处
+  if(copyout(myproc()->pagetable, dsaddr, (char *)&info, sizeof(info)) < 0)
+    return -1;
+
+  return 0;
+
+  
+}

@@ -39,3 +39,4 @@ entry("sleep");
 entry("uptime");
 entry("trace");
 entry("prise");
+entry("sysinfo");

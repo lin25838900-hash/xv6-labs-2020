@@ -131,7 +131,7 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 # details:
 # http://www.gnu.org/software/make/manual/html_node/Chained-Rules.html
 .PRECIOUS: %.o
-111
+
 UPROGS=\
 	$U/_cat\
 	$U/_echo\
@@ -151,6 +151,7 @@ UPROGS=\
 	$U/_zombie\
 	$U/_trace\
 	$U/_prise\
+	$U/_sysinfotest\
 
 ifeq ($(LAB),trap)
 UPROGS += \
