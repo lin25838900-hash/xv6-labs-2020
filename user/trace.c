@@ -1,4 +1,4 @@
-#include "kernel/param.h"
+#include "kernel/param.h" // 包含 MAXARG（最大命令行参数数量）等宏定义
 #include "kernel/types.h"
 #include "kernel/stat.h"
 #include "user/user.h"
